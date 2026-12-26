@@ -364,6 +364,7 @@ function! s:goyo_off()
   let goyo_disabled_powerline = t:goyo_disabled_powerline
   let goyo_disabled_lightline = t:goyo_disabled_lightline
   let goyo_orig_buffer        = t:goyo_master
+  let leaving_buffer          = bufnr('%')
   let [line, col]             = [line('.'), col('.')]
 
   if tabpagenr() == 1
@@ -373,7 +374,7 @@ function! s:goyo_off()
   endif
   tabclose
   execute 'normal! '.s:orig_tab.'gt'
-  if winbufnr(0) == goyo_orig_buffer
+  if leaving_buffer == goyo_orig_buffer && winbufnr(0) == goyo_orig_buffer
     " Doesn't work if window closed with `q`
     execute printf('normal! %dG%d|', line, col)
   endif
